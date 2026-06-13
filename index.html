@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Challenge 300</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#000,#1a0000);
+    color:white;
+    text-align:center;
+}
+
+.container{
+    max-width:800px;
+    margin:auto;
+    padding:30px;
+}
+
+h1{
+    color:#ff4d6d;
+    font-size:3em;
+}
+
+input{
+    width:150px;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    font-size:18px;
+    text-align:center;
+}
+
+button{
+    padding:12px 20px;
+    margin:10px;
+    border:none;
+    border-radius:10px;
+    background:#ff4d6d;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.card{
+    margin-top:30px;
+    background:#111;
+    padding:30px;
+    border-radius:20px;
+    min-height:150px;
+    box-shadow:0 0 20px rgba(255,77,109,.4);
+}
+
+.numero{
+    color:#ff4d6d;
+    font-size:20px;
+    margin-bottom:15px;
+}
+
+.defi{
+    font-size:24px;
+}
+
+.compteur{
+    margin-top:20px;
+    color:#ccc;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>🔥 Love Challenge 300 🔥</h1>
+
+<p>Entre un numéro entre 1 et 300</p>
+
+<input type="number" id="numero" min="1" max="300">
+
+<br>
+
+<button onclick="chercherDefi()">Voir le défi</button>
+<button onclick="aleatoire()">🎲 Aléatoire</button>
+
+<div class="card">
+
+<div class="numero" id="numAffiche">
+Défi en attente...
+</div>
+
+<div class="defi" id="resultat">
+Choisissez un numéro.
+</div>
+
+</div>
+
+<div class="compteur">
+Défis réalisés : <span id="score">0</span>
+</div>
+
+<button onclick="valider()">✅ Défi réalisé</button>
+
+</div>
+
+<script>
+
+let score = 0;
+
+const defis = {
+
+1:"Fais trois compliments sincères.",
+2:"Décris votre rendez-vous idéal.",
+3:"Raconte votre plus beau souvenir.",
+4:"Invente un surnom original.",
+5:"Partage une qualité que tu admires.",
+6:"Choisis une chanson pour votre couple.",
+7:"Écris un petit mot romantique.",
+8:"Raconte votre première rencontre.",
+9:"Décris un voyage de rêve ensemble.",
+10:"Fais rire ton partenaire.",
+
+11:"Choisis une photo à recréer.",
+12:"Décris ce qui te rend fier de votre relation.",
+13:"Partage une anecdote amusante.",
+14:"Évoque un moment inoubliable.",
+15:"Fais un compliment inattendu.",
+
+16:"Regarde ton partenaire pendant 30 secondes.",
+17:"Décris son plus beau sourire.",
+18:"Choisis une qualité secrète que tu admires.",
+19:"Imaginez votre prochaine sortie.",
+20:"Faites une promesse romantique.",
+
+21:"Complète la phrase : je craque quand tu...",
+22:"Décris le premier détail que tu remarques chez lui/elle.",
+23:"Écris un message romantique de 20 mots.",
+24:"Choisis une chanson qui vous représente.",
+25:"Décris votre week-end idéal.",
+
+26:"Partage un rêve que vous pourriez réaliser ensemble.",
+27:"Donne un surnom drôle.",
+28:"Décris ce qui rend votre relation unique.",
+29:"Raconte un souvenir qui te fait sourire.",
+30:"Fais une déclaration spontanée."
+
+};
+
+for(let i=31;i<=300;i++){
+
+defis[i]="🎲 Défi Surprise n°"+i+
+" : Partage un moment romantique, amusant ou séduisant avec ton partenaire.";
+
+}
+
+function chercherDefi(){
+
+const numero = document.getElementById("numero").value;
+
+if(defis[numero]){
+
+document.getElementById("numAffiche").innerHTML =
+"Défi n° "+numero;
+
+document.getElementById("resultat").innerHTML =
+defis[numero];
+
+}else{
+
+document.getElementById("resultat").innerHTML =
+"Numéro invalide.";
+
+}
+
+}
+
+function aleatoire(){
+
+const numero = Math.floor(Math.random()*300)+1;
+
+document.getElementById("numero").value = numero;
+
+chercherDefi();
+
+}
+
+function valider(){
+
+score++;
+
+document.getElementById("score").innerHTML = score;
+
+}
+
+</script>
+
+</body>
+</html>
